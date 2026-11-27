@@ -2,7 +2,6 @@ using CodeBoost.Logging;
 using KinematicCharacterController;
 using Nucleus.Components;
 using Nucleus.Integrations.Unity.Prediction;
-using Nucleus.Integrations.Unity.Serializers;
 using Nucleus.Integrations.Unity.Systems;
 using Nucleus.Integrations.Unity;
 using Nucleus.Managers.NetworkLoop;
@@ -80,19 +79,19 @@ namespace Nucleus.Integrations.KinematicCharacterController
             CharacterTransientGroundingReport characterTransientGroundingReport = kinematicCharacterMotorState.GroundingStatus;
             CapsuleCollider capsuleCollider = kinematicCharacterMotor.Capsule;
 
-            validatedKinematicCharacterMotorComponent.Position.Value = kinematicCharacterMotorState.Position.ToNative();
-            validatedKinematicCharacterMotorComponent.Rotation.Value = kinematicCharacterMotorState.Rotation.ToNative();
-            validatedKinematicCharacterMotorComponent.BaseVelocity.Value = kinematicCharacterMotorState.BaseVelocity.ToNative();
-            validatedKinematicCharacterMotorComponent.AttachedRigidbodyVelocity.Value = kinematicCharacterMotorState.AttachedRigidbodyVelocity.ToNative();
+            validatedKinematicCharacterMotorComponent.Position.Value = kinematicCharacterMotorState.Position;
+            validatedKinematicCharacterMotorComponent.Rotation.Value = kinematicCharacterMotorState.Rotation;
+            validatedKinematicCharacterMotorComponent.BaseVelocity.Value = kinematicCharacterMotorState.BaseVelocity;
+            validatedKinematicCharacterMotorComponent.AttachedRigidbodyVelocity.Value = kinematicCharacterMotorState.AttachedRigidbodyVelocity;
             validatedKinematicCharacterMotorComponent.IsUngroundForced.Value = kinematicCharacterMotorState.MustUnground;
             validatedKinematicCharacterMotorComponent.UngroundTimeRemaining.Value = kinematicCharacterMotorState.MustUngroundTime;
             validatedKinematicCharacterMotorComponent.IsGroundFoundInLastMovementIteration.Value = kinematicCharacterMotorState.LastMovementIterationFoundAnyGround;
             validatedKinematicCharacterMotorComponent.IsAnyGroundFound.Value = characterTransientGroundingReport.FoundAnyGround;
             validatedKinematicCharacterMotorComponent.IsStableOnGround.Value = characterTransientGroundingReport.IsStableOnGround;
             validatedKinematicCharacterMotorComponent.IsSnappingPrevented.Value = characterTransientGroundingReport.SnappingPrevented;
-            validatedKinematicCharacterMotorComponent.GroundNormal.Value = characterTransientGroundingReport.GroundNormal.ToNative();
-            validatedKinematicCharacterMotorComponent.InnerGroundNormal.Value = characterTransientGroundingReport.InnerGroundNormal.ToNative();
-            validatedKinematicCharacterMotorComponent.OuterGroundNormal.Value = characterTransientGroundingReport.OuterGroundNormal.ToNative();
+            validatedKinematicCharacterMotorComponent.GroundNormal.Value = characterTransientGroundingReport.GroundNormal;
+            validatedKinematicCharacterMotorComponent.InnerGroundNormal.Value = characterTransientGroundingReport.InnerGroundNormal;
+            validatedKinematicCharacterMotorComponent.OuterGroundNormal.Value = characterTransientGroundingReport.OuterGroundNormal;
             validatedKinematicCharacterMotorComponent.CapsuleRadius.Value = capsuleCollider.radius;
             validatedKinematicCharacterMotorComponent.CapsuleHeight.Value = capsuleCollider.height;
             validatedKinematicCharacterMotorComponent.CapsuleYOffset.Value = capsuleCollider.center.y;
@@ -127,10 +126,10 @@ namespace Nucleus.Integrations.KinematicCharacterController
 
             KinematicCharacterMotorState kinematicCharacterMotorState = new()
             {
-                Position = validatedKinematicCharacterMotorComponent.Position.Value.ToUnity(),
-                Rotation = validatedKinematicCharacterMotorComponent.Rotation.Value.ToUnity(),
-                BaseVelocity = validatedKinematicCharacterMotorComponent.BaseVelocity.Value.ToUnity(),
-                AttachedRigidbodyVelocity = validatedKinematicCharacterMotorComponent.AttachedRigidbodyVelocity.Value.ToUnity(),
+                Position = validatedKinematicCharacterMotorComponent.Position.Value,
+                Rotation = validatedKinematicCharacterMotorComponent.Rotation.Value,
+                BaseVelocity = validatedKinematicCharacterMotorComponent.BaseVelocity.Value,
+                AttachedRigidbodyVelocity = validatedKinematicCharacterMotorComponent.AttachedRigidbodyVelocity.Value,
                 MustUnground = validatedKinematicCharacterMotorComponent.IsUngroundForced.Value,
                 MustUngroundTime = validatedKinematicCharacterMotorComponent.UngroundTimeRemaining.Value,
                 LastMovementIterationFoundAnyGround = validatedKinematicCharacterMotorComponent.IsGroundFoundInLastMovementIteration.Value,
@@ -139,9 +138,9 @@ namespace Nucleus.Integrations.KinematicCharacterController
                     FoundAnyGround = validatedKinematicCharacterMotorComponent.IsAnyGroundFound.Value,
                     IsStableOnGround = validatedKinematicCharacterMotorComponent.IsStableOnGround.Value,
                     SnappingPrevented = validatedKinematicCharacterMotorComponent.IsSnappingPrevented.Value,
-                    GroundNormal = validatedKinematicCharacterMotorComponent.GroundNormal.Value.ToUnity(),
-                    InnerGroundNormal = validatedKinematicCharacterMotorComponent.InnerGroundNormal.Value.ToUnity(),
-                    OuterGroundNormal = validatedKinematicCharacterMotorComponent.OuterGroundNormal.Value.ToUnity()
+                    GroundNormal = validatedKinematicCharacterMotorComponent.GroundNormal.Value,
+                    InnerGroundNormal = validatedKinematicCharacterMotorComponent.InnerGroundNormal.Value,
+                    OuterGroundNormal = validatedKinematicCharacterMotorComponent.OuterGroundNormal.Value
                 },
                 AttachedRigidbody = attachedRigidbody
             };

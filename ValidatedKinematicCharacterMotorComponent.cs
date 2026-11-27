@@ -2,8 +2,7 @@ using KinematicCharacterController;
 using Nucleus.Components;
 using Nucleus.Integrations.Unity.Prediction;
 using Nucleus.Systems;
-using NumericsQuaternion = System.Numerics.Quaternion;
-using NumericsVector3 = System.Numerics.Vector3;
+using UnityEngine;
 
 namespace Nucleus.Integrations.KinematicCharacterController
 {
@@ -22,15 +21,15 @@ namespace Nucleus.Integrations.KinematicCharacterController
         /// <summary>
         /// The motor's position.
         /// </summary>
-        public readonly NetworkMember<NumericsVector3> Position = new(role: PredictionRole.Validate, accuracy: ValidatedTransformComponent.PositionAccuracy, resultTolerance: ValidatedTransformComponent.PositionResultTolerance);
+        public readonly NetworkMember<Vector3> Position = new(role: PredictionRole.Validate, accuracy: ValidatedTransformComponent.PositionAccuracy, resultTolerance: ValidatedTransformComponent.PositionResultTolerance);
         /// <summary>
         /// The motor's rotation.
         /// </summary>
-        public readonly NetworkMember<NumericsQuaternion> Rotation = new(role: PredictionRole.Validate, resultTolerance: ValidatedTransformComponent.RotationResultTolerance);
+        public readonly NetworkMember<Quaternion> Rotation = new(role: PredictionRole.Validate, resultTolerance: ValidatedTransformComponent.RotationResultTolerance);
         /// <summary>
         /// The velocity the character's controller moves the motor by, before any velocity an attached rigidbody adds.
         /// </summary>
-        public readonly NetworkMember<NumericsVector3> BaseVelocity = new(role: PredictionRole.Validate, accuracy: VelocityAccuracy, resultTolerance: VelocityResultTolerance);
+        public readonly NetworkMember<Vector3> BaseVelocity = new(role: PredictionRole.Validate, accuracy: VelocityAccuracy, resultTolerance: VelocityResultTolerance);
         /// <summary>
         /// The velocity the rigidbody the motor stands on gave it on the last update.
         /// </summary>
@@ -38,7 +37,7 @@ namespace Nucleus.Integrations.KinematicCharacterController
         /// Separate from <see cref="BaseVelocity"/>: this is what the platform carries the character by, which the controller never
         /// sets, so stepping off a moving platform drops it while the character's own velocity carries on.
         /// </remarks>
-        public readonly NetworkMember<NumericsVector3> AttachedRigidbodyVelocity = new(role: PredictionRole.Validate, accuracy: VelocityAccuracy, resultTolerance: VelocityResultTolerance);
+        public readonly NetworkMember<Vector3> AttachedRigidbodyVelocity = new(role: PredictionRole.Validate, accuracy: VelocityAccuracy, resultTolerance: VelocityResultTolerance);
         /// <summary>
         /// The system Id of the networked mover the motor stands on, or <see cref="NetworkSystem.UnsetId"/> when it stands on none.
         /// </summary>
@@ -92,21 +91,21 @@ namespace Nucleus.Integrations.KinematicCharacterController
         /// Separate from <see cref="InnerGroundNormal"/> and <see cref="OuterGroundNormal"/>, which tell the two sides of an edge apart.
         /// On flat ground all three match.
         /// </remarks>
-        public readonly NetworkMember<NumericsVector3> GroundNormal = new(role: PredictionRole.Validate, resultTolerance: NormalResultTolerance);
+        public readonly NetworkMember<Vector3> GroundNormal = new(role: PredictionRole.Validate, resultTolerance: NormalResultTolerance);
         /// <summary>
         /// The normal of the inner side of the step or ledge the motor's last grounding found.
         /// </summary>
         /// <remarks>
         /// Separate from <see cref="GroundNormal"/> only at an edge, where the motor judges the two sides separately.
         /// </remarks>
-        public readonly NetworkMember<NumericsVector3> InnerGroundNormal = new(role: PredictionRole.Validate, resultTolerance: NormalResultTolerance);
+        public readonly NetworkMember<Vector3> InnerGroundNormal = new(role: PredictionRole.Validate, resultTolerance: NormalResultTolerance);
         /// <summary>
         /// The normal of the outer side of the step or ledge the motor's last grounding found.
         /// </summary>
         /// <remarks>
         /// Separate from <see cref="GroundNormal"/> only at an edge, where the motor judges the two sides separately.
         /// </remarks>
-        public readonly NetworkMember<NumericsVector3> OuterGroundNormal = new(role: PredictionRole.Validate, resultTolerance: NormalResultTolerance);
+        public readonly NetworkMember<Vector3> OuterGroundNormal = new(role: PredictionRole.Validate, resultTolerance: NormalResultTolerance);
         /// <summary>
         /// The capsule's radius.
         /// </summary>

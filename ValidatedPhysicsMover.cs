@@ -2,7 +2,6 @@ using CodeBoost.Logging;
 using KinematicCharacterController;
 using Nucleus.Components;
 using Nucleus.Integrations.Unity.Prediction;
-using Nucleus.Integrations.Unity.Serializers;
 using Nucleus.Integrations.Unity.Systems;
 using Nucleus.Integrations.Unity;
 using Nucleus.Managers.NetworkLoop;
@@ -104,10 +103,10 @@ namespace Nucleus.Integrations.KinematicCharacterController
             ValidatedPhysicsMoverComponent validatedPhysicsMoverComponent = Component;
             PhysicsMoverState physicsMoverState = PhysicsMover.GetState();
 
-            validatedPhysicsMoverComponent.Position.Value = physicsMoverState.Position.ToNative();
-            validatedPhysicsMoverComponent.Rotation.Value = physicsMoverState.Rotation.ToNative();
-            validatedPhysicsMoverComponent.Velocity.Value = physicsMoverState.Velocity.ToNative();
-            validatedPhysicsMoverComponent.AngularVelocity.Value = physicsMoverState.AngularVelocity.ToNative();
+            validatedPhysicsMoverComponent.Position.Value = physicsMoverState.Position;
+            validatedPhysicsMoverComponent.Rotation.Value = physicsMoverState.Rotation;
+            validatedPhysicsMoverComponent.Velocity.Value = physicsMoverState.Velocity;
+            validatedPhysicsMoverComponent.AngularVelocity.Value = physicsMoverState.AngularVelocity;
         }
 
         /// <inheritdoc/>
@@ -116,10 +115,10 @@ namespace Nucleus.Integrations.KinematicCharacterController
             ValidatedPhysicsMoverComponent validatedPhysicsMoverComponent = Component;
             PhysicsMoverState physicsMoverState = new()
             {
-                Position = validatedPhysicsMoverComponent.Position.Value.ToUnity(),
-                Rotation = validatedPhysicsMoverComponent.Rotation.Value.ToUnity(),
-                Velocity = validatedPhysicsMoverComponent.Velocity.Value.ToUnity(),
-                AngularVelocity = validatedPhysicsMoverComponent.AngularVelocity.Value.ToUnity()
+                Position = validatedPhysicsMoverComponent.Position.Value,
+                Rotation = validatedPhysicsMoverComponent.Rotation.Value,
+                Velocity = validatedPhysicsMoverComponent.Velocity.Value,
+                AngularVelocity = validatedPhysicsMoverComponent.AngularVelocity.Value
             };
 
             PhysicsMover.ApplyState(physicsMoverState);
