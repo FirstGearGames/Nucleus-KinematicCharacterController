@@ -10,11 +10,21 @@ namespace Nucleus.Integrations.KinematicCharacterController.Demo.Editor
     [CustomEditor(typeof(NetworkDemoHud))]
     public class NetworkDemoHudEditor : UnityEditor.Editor
     {
+        /// <summary>
+        /// The script reference the inspector's first row shows.
+        /// </summary>
+        private SerializedProperty _scriptSerializedProperty;
+
         /// <inheritdoc/>
         public override void OnInspectorGUI()
         {
-            NucleusInspectorGUI.DrawScriptField(serializedObject);
+            NucleusInspectorGUI.DrawScriptField(_scriptSerializedProperty);
             NucleusInspectorGUI.DrawPropertiesWithoutScript(serializedObject);
         }
+
+        /// <summary>
+        /// Finds each serialized property once, as the inspector opens, rather than on every repaint.
+        /// </summary>
+        private void OnEnable() => _scriptSerializedProperty = serializedObject.FindProperty(NucleusInspectorGUI.ScriptPropertyName);
     }
 }

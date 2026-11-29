@@ -12,6 +12,27 @@ namespace Nucleus.Integrations.KinematicCharacterController.Demo.Editor
     [CanEditMultipleObjects]
     public class NetworkPathMoverEditor : UnityEditor.Editor
     {
+        /// <summary>
+        /// The script reference the inspector's first row shows.
+        /// </summary>
+        private SerializedProperty _scriptSerializedProperty;
+        /// <summary>
+        /// The waypoints the mover travels between.
+        /// </summary>
+        private SerializedProperty _waypointsSerializedProperty;
+        /// <summary>
+        /// The speed the mover travels the path at.
+        /// </summary>
+        private SerializedProperty _speedSerializedProperty;
+        /// <summary>
+        /// Whether the mover loops back to its first waypoint instead of stopping at its last.
+        /// </summary>
+        private SerializedProperty _loopEnabledSerializedProperty;
+        /// <summary>
+        /// How fast the mover turns to face its direction of travel.
+        /// </summary>
+        private SerializedProperty _turnSpeedSerializedProperty;
+
         /// <inheritdoc/>
         /// <remarks>The clock advances every tick, so the readout redraws itself while playing.</remarks>
         public override bool RequiresConstantRepaint() => Application.isPlaying;
@@ -19,18 +40,18 @@ namespace Nucleus.Integrations.KinematicCharacterController.Demo.Editor
         /// <inheritdoc/>
         public override void OnInspectorGUI()
         {
-            NucleusInspectorGUI.DrawScriptField(serializedObject);
+            NucleusInspectorGUI.DrawScriptField(_scriptSerializedProperty);
 
             serializedObject.Update();
 
             EditorGUILayout.LabelField("Path", EditorStyles.boldLabel);
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("_waypoints"));
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("_speed"));
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("_loopEnabled"));
+            EditorGUILayout.PropertyField(_waypointsSerializedProperty);
+            EditorGUILayout.PropertyField(_speedSerializedProperty);
+            EditorGUILayout.PropertyField(_loopEnabledSerializedProperty);
 
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Turning", EditorStyles.boldLabel);
-            EditorGUILayout.PropertyField(serializedObject.FindProperty("_turnSpeed"));
+            EditorGUILayout.PropertyField(_turnSpeedSerializedProperty);
 
             serializedObject.ApplyModifiedProperties();
 
@@ -40,6 +61,18 @@ namespace Nucleus.Integrations.KinematicCharacterController.Demo.Editor
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Live", EditorStyles.boldLabel);
             EditorGUILayout.LabelField("Simulation Time", $"{((NetworkPathMover)target).GetComponent<ValidatedPhysicsMover>().SimulationTime:F2} s");
+        }
+
+        /// <summary>
+        /// Finds each serialized property once, as the inspector opens, rather than on every repaint.
+        /// </summary>
+        private void OnEnable()
+        {
+            _scriptSerializedProperty = serializedObject.FindProperty(NucleusInspectorGUI.ScriptPropertyName);
+            _waypointsSerializedProperty = serializedObject.FindProperty("_waypoints");
+            _speedSerializedProperty = serializedObject.FindProperty("_speed");
+            _loopEnabledSerializedProperty = serializedObject.FindProperty("_loopEnabled");
+            _turnSpeedSerializedProperty = serializedObject.FindProperty("_turnSpeed");
         }
     }
 }

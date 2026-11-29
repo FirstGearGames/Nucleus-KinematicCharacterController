@@ -10,6 +10,11 @@ namespace Nucleus.Integrations.KinematicCharacterController.Demo.Editor
     [CustomEditor(typeof(DemoCharacterController))]
     public class DemoCharacterControllerEditor : UnityEditor.Editor
     {
+        /// <summary>
+        /// The script reference the inspector's first row shows.
+        /// </summary>
+        private SerializedProperty _scriptSerializedProperty;
+
         /// <inheritdoc/>
         /// <remarks>The readout changes every tick, so the inspector redraws itself while playing.</remarks>
         public override bool RequiresConstantRepaint() => Application.isPlaying;
@@ -17,7 +22,7 @@ namespace Nucleus.Integrations.KinematicCharacterController.Demo.Editor
         /// <inheritdoc/>
         public override void OnInspectorGUI()
         {
-            NucleusInspectorGUI.DrawScriptField(serializedObject);
+            NucleusInspectorGUI.DrawScriptField(_scriptSerializedProperty);
             NucleusInspectorGUI.DrawPropertiesWithoutScript(serializedObject);
 
             if (!Application.isPlaying)
@@ -32,5 +37,10 @@ namespace Nucleus.Integrations.KinematicCharacterController.Demo.Editor
             EditorGUILayout.LabelField("Jump Buffer", $"{demoCharacterControllerState.JumpBufferRemaining:F3} s");
             EditorGUILayout.LabelField("Coyote Time", $"{demoCharacterControllerState.CoyoteRemaining:F3} s");
         }
+
+        /// <summary>
+        /// Finds each serialized property once, as the inspector opens, rather than on every repaint.
+        /// </summary>
+        private void OnEnable() => _scriptSerializedProperty = serializedObject.FindProperty(NucleusInspectorGUI.ScriptPropertyName);
     }
 }

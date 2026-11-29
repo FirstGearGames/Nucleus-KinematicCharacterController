@@ -17,6 +17,11 @@ namespace Nucleus.Integrations.KinematicCharacterController.Editor
     [CustomEditor(typeof(NetworkKinematicCharacterSystem))]
     public class NetworkKinematicCharacterSystemEditor : UnityEditor.Editor
     {
+        /// <summary>
+        /// The script reference the inspector's first row shows.
+        /// </summary>
+        private SerializedProperty _scriptSerializedProperty;
+
         /// <inheritdoc/>
         /// <remarks>The counts change every tick, so the inspector redraws itself while playing rather than waiting for a mouse move.</remarks>
         public override bool RequiresConstantRepaint() => Application.isPlaying;
@@ -24,7 +29,7 @@ namespace Nucleus.Integrations.KinematicCharacterController.Editor
         /// <inheritdoc/>
         public override void OnInspectorGUI()
         {
-            NucleusInspectorGUI.DrawScriptField(serializedObject);
+            NucleusInspectorGUI.DrawScriptField(_scriptSerializedProperty);
 
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Live", EditorStyles.boldLabel);
@@ -46,5 +51,10 @@ namespace Nucleus.Integrations.KinematicCharacterController.Editor
                 EditorGUILayout.LongField("Replayed Ticks", networkKinematicCharacterSystem.ReplayedTickCount);
             }
         }
+
+        /// <summary>
+        /// Finds each serialized property once, as the inspector opens, rather than on every repaint.
+        /// </summary>
+        private void OnEnable() => _scriptSerializedProperty = serializedObject.FindProperty(NucleusInspectorGUI.ScriptPropertyName);
     }
 }
