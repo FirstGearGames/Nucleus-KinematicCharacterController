@@ -83,7 +83,7 @@ namespace Nucleus.Integrations.KinematicCharacterController.Demo
                 _demoPlayer.WriteClientState(networkDemoCharacterComponent);
 
             if (stepDelta.IsClientStateMissing)
-                networkDemoCharacterComponent.TryGetLastState(isEveryMemberCarried: false);
+                networkDemoCharacterComponent.TryCarryForwardLastState(isEveryMemberCarried: false);
 
             Teleport(networkDemoCharacterComponent);
 
