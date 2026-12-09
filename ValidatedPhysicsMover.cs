@@ -68,23 +68,23 @@ namespace Nucleus.Integrations.KinematicCharacterController
 
         /// <inheritdoc/>
         /// <remarks>Turns on observer prediction and registers the mover, so a character can stand on it, before seeding or applying as the base does.</remarks>
-        protected override void OnBound()
+        protected override void OnSystemLinked()
         {
             NetworkSystem.ObserverPredictionEnabled = true;
 
             if (_networkKinematicCharacterSystem != null)
                 _networkKinematicCharacterSystem.RegisterMover(this);
 
-            base.OnBound();
+            base.OnSystemLinked();
         }
 
         /// <inheritdoc/>
-        protected override void OnUnbound()
+        protected override void OnSystemUnlinked()
         {
             if (_networkKinematicCharacterSystem != null)
                 _networkKinematicCharacterSystem.UnregisterMover(this);
 
-            base.OnUnbound();
+            base.OnSystemUnlinked();
         }
 
         /// <inheritdoc/>
