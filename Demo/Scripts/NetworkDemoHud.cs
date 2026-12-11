@@ -44,7 +44,7 @@ namespace Nucleus.Integrations.KinematicCharacterController.Demo
         private void Awake()
         {
             _unityTransportManager = FindAnyObjectByType<UnityTransportManager>();
-            _coreManager = NucleusUnity.BoundCoreManager;
+            _coreManager = NucleusUnity.CoreManager;
 
             if (_unityTransportManager == null || _coreManager is null)
             {

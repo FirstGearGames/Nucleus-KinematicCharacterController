@@ -136,7 +136,7 @@ namespace Nucleus.Integrations.KinematicCharacterController.Tests
 
             Object.Destroy(Object.FindAnyObjectByType<DemoPlayer>().gameObject);
             _unityTransportManager = Object.FindAnyObjectByType<UnityTransportManager>();
-            _coreManager = NucleusUnity.BoundCoreManager;
+            _coreManager = NucleusUnity.CoreManager;
 
             yield return Await(_unityTransportManager.EnsureAddedAsync(), "adding the transports");
 

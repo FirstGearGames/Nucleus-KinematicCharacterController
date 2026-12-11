@@ -52,7 +52,7 @@ namespace Nucleus.Integrations.KinematicCharacterController
         /// </summary>
         public uint ReplayedTickCount { get; private set; }
         /// <summary>
-        /// The CoreManager whose loop this steps on, or null when the scene has no bound CoreManager.
+        /// The CoreManager whose loop this steps on, or null when the scene has no CoreManager.
         /// </summary>
         private CoreManager _coreManager;
         /// <summary>
@@ -166,11 +166,11 @@ namespace Nucleus.Integrations.KinematicCharacterController
         /// </summary>
         private void Awake()
         {
-            _coreManager = NucleusUnity.BoundCoreManager;
+            _coreManager = NucleusUnity.CoreManager;
 
             if (_coreManager is null)
             {
-                Logger<NetworkKinematicCharacterSystem>.LogError($"[{nameof(NetworkKinematicCharacterSystem)}] on [{name}] found no bound CoreManager; the scene needs a UnityCoreManager.");
+                Logger<NetworkKinematicCharacterSystem>.LogError($"[{nameof(NetworkKinematicCharacterSystem)}] on [{name}] found no CoreManager; the scene needs a UnityCoreManager.");
                 enabled = false;
 
                 return;
