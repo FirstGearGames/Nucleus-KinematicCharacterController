@@ -51,7 +51,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo
         /// </summary>
         private void Update()
         {
-            if (!DemoInput.WasLaunchPressed() || !IsStarted(Invoker.Client) || NetworkSystem is not { IsStarted: true } networkSystem)
+            if (!DemoInput.WasLaunchPressed() || !IsStarted(NetworkRole.Client) || NetworkSystem is not { IsStarted: true } networkSystem)
                 return;
 
             networkSystem.TrySendRpc(RpcTarget.Server, Channel.Reliable, new LaunchRequestedRpc());
