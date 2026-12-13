@@ -150,10 +150,10 @@ namespace Nucleus.Integrations.KinematicCharacterController
 
         /// <inheritdoc/>
         /// <remarks>Stands the character at the held tick's state, which is where the server saw it when the replay's first tick ran.</remarks>
-        protected override void BeginHold() => Apply();
+        protected override void StartHold() => Apply();
 
         /// <inheritdoc/>
         /// <remarks>Returns the character to its latest state.</remarks>
-        protected override void EndHold() => Apply();
+        protected override void StopHold() => Apply();
     }
 }
