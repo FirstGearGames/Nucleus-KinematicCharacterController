@@ -2,7 +2,7 @@ using Nucleus.Integrations.Unity.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Demo.Editor
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo.Editor
 {
     /// <summary>
     /// Draws the inspector for <see cref="NetworkDemoHud"/>: the address its client connects to.

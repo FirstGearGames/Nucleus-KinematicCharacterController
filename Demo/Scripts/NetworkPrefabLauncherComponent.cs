@@ -1,6 +1,6 @@
 using Nucleus.Components;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Demo
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo
 {
     /// <summary>
     /// The replicated state of a <see cref="NetworkPrefabLauncher"/>: how many times it has fired.

@@ -2,7 +2,7 @@ using Nucleus.Integrations.Unity.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Demo.Editor
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo.Editor
 {
     /// <summary>
     /// Draws the inspector for <see cref="DemoCharacterController"/>: the walking, jumping and crouching tuning and the graphic and camera points, and while playing, the state a replay restores.

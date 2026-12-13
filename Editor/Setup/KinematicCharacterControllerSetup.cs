@@ -5,7 +5,7 @@ using UnityEditor.Build;
 using UnityEditor.Compilation;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Editor
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Editor
 {
     /// <summary>
     /// Puts the imported Kinematic Character Controller in its own assembly, which the rest of this package compiles against, and sets

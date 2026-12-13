@@ -1,11 +1,11 @@
 using System.Collections;
-using Nucleus.Integrations.KinematicCharacterController.Demo;
+using Nucleus.Integrations.Unity.KinematicCharacterController.Demo;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Tests
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Tests
 {
     /// <summary>
     /// The demo reads input under whichever active input handling the project uses, so a project that turned the legacy input class off

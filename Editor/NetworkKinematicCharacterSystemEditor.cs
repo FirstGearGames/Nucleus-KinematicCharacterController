@@ -3,7 +3,7 @@ using Nucleus.Managers.NetworkLoop;
 using UnityEditor;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Editor
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Editor
 {
     /// <summary>
     /// Draws the inspector for <see cref="NetworkKinematicCharacterSystem"/>. It has nothing to configure, so it reports what the latest

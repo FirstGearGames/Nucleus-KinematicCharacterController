@@ -7,7 +7,7 @@ using Nucleus.Managers.NetworkLoop;
 using Nucleus.Systems;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController
+namespace Nucleus.Integrations.Unity.KinematicCharacterController
 {
     /// <summary>
     /// Steps Kinematic Character Controller on the Nucleus tick instead of on Unity's fixed update: once per tick, live or replayed, for

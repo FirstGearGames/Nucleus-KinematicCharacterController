@@ -1,7 +1,7 @@
 using Nucleus.Integrations.Unity;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Demo
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo
 {
     /// <summary>
     /// A zone that sends a character walking into it to another teleporter, decided inside the character's tick by

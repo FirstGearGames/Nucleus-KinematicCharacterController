@@ -6,7 +6,7 @@ using Nucleus.Managers.NetworkLoop;
 using Nucleus.Systems;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Demo
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo
 {
     /// <summary>
     /// Drives a <see cref="DemoCharacterController"/> from client state: the player that controls the character writes its input on each

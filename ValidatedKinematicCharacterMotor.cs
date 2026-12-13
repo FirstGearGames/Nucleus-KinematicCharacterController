@@ -8,7 +8,7 @@ using Nucleus.Managers.NetworkLoop;
 using Nucleus.Systems;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController
+namespace Nucleus.Integrations.Unity.KinematicCharacterController
 {
     /// <summary>
     /// Keeps a <see cref="KinematicCharacterMotor"/> in step with a <see cref="ValidatedKinematicCharacterMotorComponent"/>: its whole
@@ -45,7 +45,7 @@ namespace Nucleus.Integrations.KinematicCharacterController
         /// <remarks>Declares the motor's state.</remarks>
         protected override bool TryDeclareSystem(NetworkSystemAcquiredHandler networkSystemAcquiredHandler, NetworkSystemReleasedHandler networkSystemReleasedHandler)
         {
-            NetworkSystemObjectPool.RequireSystem<NetworkSystem, ValidatedKinematicCharacterMotorComponent>(this, networkSystemAcquiredHandler, networkSystemReleasedHandler);
+            NetworkSystemObjectPool.DeclareSystem<NetworkSystem, ValidatedKinematicCharacterMotorComponent>(this, networkSystemAcquiredHandler, networkSystemReleasedHandler);
 
             return true;
         }

@@ -1,4 +1,4 @@
-namespace Nucleus.Integrations.KinematicCharacterController.Demo
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo
 {
     /// <summary>
     /// Everything a <see cref="DemoCharacterController"/> carries from one tick to the next, beside its motor's own state.

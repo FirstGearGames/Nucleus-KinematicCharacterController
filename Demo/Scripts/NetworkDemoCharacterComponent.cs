@@ -1,6 +1,6 @@
 using Nucleus.Components;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Demo
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo
 {
     /// <summary>
     /// The client state a player sends for a demo character every tick, and the character controller's own state beside its motor's,

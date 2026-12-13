@@ -1,7 +1,7 @@
 using Nucleus.Integrations.Unity;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Demo
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo
 {
     /// <summary>
     /// The local player: reads the keyboard and mouse every frame, turns the <see cref="DemoOrbitCamera"/>, and writes the input as the

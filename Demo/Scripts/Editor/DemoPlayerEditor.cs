@@ -2,7 +2,7 @@ using Nucleus.Integrations.Unity.Editor;
 using UnityEditor;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Demo.Editor
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo.Editor
 {
     /// <summary>
     /// Draws the inspector for <see cref="DemoPlayer"/>: the camera it drives, and while playing, the character this peer controls.

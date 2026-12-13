@@ -3,7 +3,7 @@ using Nucleus.Integrations.Unity.Managers.Transports;
 using Nucleus.Managers.Core;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Demo
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo
 {
     /// <summary>
     /// Starts the demo as a host, a server or a client from three buttons, then shows the controls.

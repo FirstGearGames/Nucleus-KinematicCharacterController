@@ -1,4 +1,4 @@
-namespace Nucleus.Integrations.KinematicCharacterController.Demo
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo
 {
     /// <summary>
     /// One tick's input for a <see cref="DemoCharacterController"/>.

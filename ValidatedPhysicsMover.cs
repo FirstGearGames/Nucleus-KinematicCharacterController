@@ -8,7 +8,7 @@ using Nucleus.Managers.NetworkLoop;
 using Nucleus.Systems;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController
+namespace Nucleus.Integrations.Unity.KinematicCharacterController
 {
     /// <summary>
     /// Keeps a <see cref="PhysicsMover"/> in step with a <see cref="ValidatedPhysicsMoverComponent"/>, and gives its
@@ -49,7 +49,7 @@ namespace Nucleus.Integrations.KinematicCharacterController
         /// <remarks>Declares the mover's state.</remarks>
         protected override bool TryDeclareSystem(NetworkSystemAcquiredHandler networkSystemAcquiredHandler, NetworkSystemReleasedHandler networkSystemReleasedHandler)
         {
-            NetworkSystemObjectPool.RequireSystem<NetworkSystem, ValidatedPhysicsMoverComponent>(this, networkSystemAcquiredHandler, networkSystemReleasedHandler);
+            NetworkSystemObjectPool.DeclareSystem<NetworkSystem, ValidatedPhysicsMoverComponent>(this, networkSystemAcquiredHandler, networkSystemReleasedHandler);
 
             return true;
         }

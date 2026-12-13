@@ -4,7 +4,7 @@ using Nucleus.Integrations.Unity.Prediction;
 using Nucleus.Systems;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController
+namespace Nucleus.Integrations.Unity.KinematicCharacterController
 {
     /// <summary>
     /// The validated state of a <see cref="KinematicCharacterMotor"/>: everything in its

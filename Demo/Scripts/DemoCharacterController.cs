@@ -2,7 +2,7 @@ using KinematicCharacterController;
 using Nucleus.Integrations.Unity;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Demo
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo
 {
     /// <summary>
     /// The demo's character: walks relative to the camera's heading, turns to face where it walks, jumps with a short input buffer and a

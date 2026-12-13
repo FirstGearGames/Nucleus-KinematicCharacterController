@@ -1,8 +1,8 @@
-using Nucleus.Integrations.KinematicCharacterController.Demo;
+using Nucleus.Integrations.Unity.KinematicCharacterController.Demo;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Tests
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Tests
 {
     /// <summary>
     /// Checks the path a <see cref="NetworkPathMover"/> follows: where it is after a distance, at the turnarounds and around a loop.

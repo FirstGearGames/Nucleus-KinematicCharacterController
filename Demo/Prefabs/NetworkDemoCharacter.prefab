@@ -269,7 +269,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3c5d953bd5a859d4094d7a419d1d1c51, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nucleus.Integrations.KinematicCharacterController.Demo.DemoCharacterController
+  m_EditorClassIdentifier: Assembly-CSharp::Nucleus.Integrations.Unity.KinematicCharacterController.Demo.DemoCharacterController
   _walkSpeed: 7
   _crouchSpeed: 3
   _groundAcceleration: 60
@@ -318,7 +318,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d8cbfd6a1beb31a41821fa263f65806e, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nucleus.Integrations.KinematicCharacterController.ValidatedKinematicCharacterMotor
+  m_EditorClassIdentifier: Assembly-CSharp::Nucleus.Integrations.Unity.KinematicCharacterController.ValidatedKinematicCharacterMotor
   _sendInterval: 0
   _ignoredBehaviours: []
 --- !u!114 &1213032174951401430
@@ -332,7 +332,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 71ae1f0f2fedcc3419a0b200f422e518, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Nucleus.Integrations.KinematicCharacterController.Demo.NetworkDemoCharacter
+  m_EditorClassIdentifier: Assembly-CSharp::Nucleus.Integrations.Unity.KinematicCharacterController.Demo.NetworkDemoCharacter
 --- !u!114 &4720044892531092320
 MonoBehaviour:
   m_ObjectHideFlags: 0

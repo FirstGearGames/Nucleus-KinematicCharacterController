@@ -3,7 +3,7 @@ using Nucleus.Components;
 using Nucleus.Integrations.Unity.Prediction;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController
+namespace Nucleus.Integrations.Unity.KinematicCharacterController
 {
     /// <summary>
     /// The validated state of a <see cref="PhysicsMover"/>: everything in its <see cref="PhysicsMoverState"/> plus how many ticks it has

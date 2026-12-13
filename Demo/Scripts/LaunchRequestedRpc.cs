@@ -1,7 +1,7 @@
 using Nucleus.Managers.Rpc;
 using Nucleus.Serializers;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Demo
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo
 {
     /// <summary>
     /// A client's request that a <see cref="NetworkPrefabLauncher"/> fire.

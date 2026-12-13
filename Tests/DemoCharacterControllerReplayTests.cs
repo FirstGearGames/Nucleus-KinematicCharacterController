@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using KinematicCharacterController;
-using Nucleus.Integrations.KinematicCharacterController.Demo;
+using Nucleus.Integrations.Unity.KinematicCharacterController.Demo;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Tests
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Tests
 {
     /// <summary>
     /// Checks that a <see cref="DemoCharacterController"/> repeats a move exactly once its own state and its motor's are put

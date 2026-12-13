@@ -4,7 +4,7 @@ using UnityEngine.InputSystem.Controls;
 #endif
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Demo
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo
 {
     /// <summary>
     /// The keyboard and mouse reads the demo drives from: through the Input System when the project's active input handling enables it,

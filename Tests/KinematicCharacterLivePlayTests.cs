@@ -5,7 +5,7 @@ using System.IO;
 using System.Threading.Tasks;
 using KinematicCharacterController;
 using Nucleus.Connections;
-using Nucleus.Integrations.KinematicCharacterController.Demo;
+using Nucleus.Integrations.Unity.KinematicCharacterController.Demo;
 using Nucleus.Integrations.Unity;
 using Nucleus.Integrations.Unity.Managers.Transports;
 using Nucleus.Integrations.Unity.Physics;
@@ -20,7 +20,7 @@ using UnityEngine.SceneManagement;
 using UnityEngine.TestTools;
 using Object = UnityEngine.Object;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Tests
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Tests
 {
     /// <summary>
     /// Plays the demo over real sockets between two editors: one runs a <c>Server_</c> test and the other the
@@ -128,8 +128,8 @@ namespace Nucleus.Integrations.KinematicCharacterController.Tests
         [UnitySetUp]
         public IEnumerator SetUp()
         {
-            _directory = Environment.GetEnvironmentVariable("KCC_TEST_DIRECTORY") ?? Path.Combine(Path.GetTempPath(), "kcc-live-tests");
-            _port = ushort.TryParse(Environment.GetEnvironmentVariable("KCC_TEST_PORT"), out ushort port) ? port : DefaultPort;
+            _directory = System.Environment.GetEnvironmentVariable("KCC_TEST_DIRECTORY") ?? Path.Combine(Path.GetTempPath(), "kcc-live-tests");
+            _port = ushort.TryParse(System.Environment.GetEnvironmentVariable("KCC_TEST_PORT"), out ushort port) ? port : DefaultPort;
             Directory.CreateDirectory(_directory);
 
             yield return SceneManager.LoadSceneAsync(SceneName);

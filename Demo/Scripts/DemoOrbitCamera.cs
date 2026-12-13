@@ -1,7 +1,7 @@
 using Nucleus.Integrations.Unity;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Demo
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo
 {
     /// <summary>
     /// A third-person camera that orbits a target: the mouse turns it, the scroll wheel pulls it in and out, and it moves in front of

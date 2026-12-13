@@ -2,7 +2,7 @@ using KinematicCharacterController;
 using Nucleus.Integrations.Unity;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Demo
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo
 {
     /// <summary>
     /// Moves a platform along a fixed path and turns it at a fixed rate, working out its pose purely from the mover's

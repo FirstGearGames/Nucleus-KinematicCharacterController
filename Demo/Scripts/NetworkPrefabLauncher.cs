@@ -6,7 +6,7 @@ using Nucleus.Systems;
 using Nucleus.Transports;
 using UnityEngine;
 
-namespace Nucleus.Integrations.KinematicCharacterController.Demo
+namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo
 {
     /// <summary>
     /// Fires a networked rigidbody when any player presses Return: the player's client asks the server, the server spawns the prefab and
