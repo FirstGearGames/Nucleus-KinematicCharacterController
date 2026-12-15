@@ -262,7 +262,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController.Tests
                 _coreManager.NetworkLoopManager.RegisterNetworkLoopStepCallbacks(serverDisplacer);
             }
 
-            Connection clientConnection = networkDemoCharacter.NetworkSystem.ControllingClient;
+            Connection clientConnection = networkDemoCharacter.NetworkSystem.ControllerConnection;
 
             yield return WaitUntil(() => File.Exists(Path.Combine(_directory, ClientSettledFile)), PartnerTimeoutSeconds, "the client's character to settle");
 

@@ -44,7 +44,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo
 
         /// <inheritdoc/>
         /// <remarks>Nobody controls a launcher, so every client that sees it may ask it to fire.</remarks>
-        protected override void OnServerStarted() => NetworkSystem.TrySetRpcAccess(RpcSendAccess.AnyClient);
+        protected override void OnServerStarted() => NetworkSystem.TrySetRpcAccess(RpcSendAccess.Observers);
 
         /// <summary>
         /// Asks the server to fire when this peer's player presses Return.
