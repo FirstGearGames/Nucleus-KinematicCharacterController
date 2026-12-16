@@ -12,7 +12,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
 {
     /// <summary>
     /// Keeps a <see cref="PhysicsMover"/> in step with a <see cref="ValidatedPhysicsMoverComponent"/>, and gives its
-    /// <see cref="IMoverController"/> a clock that every peer agrees on: <see cref="SimulationTime"/>, the seconds the mover has been
+    /// <see cref="IMoverController"/> a clock that every peer agrees on: <see cref="SimulatedSeconds"/>, the seconds the mover has been
     /// simulated for.
     /// </summary>
     /// <remarks>
@@ -22,7 +22,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
     /// restores and replays the mover with the character. The server simulates it as the uncontrolled object it is.
     /// </para>
     /// <para>
-    /// A mover's controller therefore has to compute its goal from <see cref="SimulationTime"/> or from the mover's own state, never from
+    /// A mover's controller therefore has to compute its goal from <see cref="SimulatedSeconds"/> or from the mover's own state, never from
     /// <c>Time.time</c>, which differs between peers and is not rewound by a replay. Declares a system of its own, so it is added to the
     /// mover and nothing else.
     /// </para>
@@ -34,12 +34,12 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
         /// <summary>
         /// The mover kept in step.
         /// </summary>
-        public PhysicsMover PhysicsMover { get; private set; }
+        public PhysicsMover Mover { get; private set; }
         /// <summary>
         /// The seconds the mover has been simulated for, counting the tick being simulated, or zero before its system links.
         /// </summary>
         /// <remarks>Read it from <see cref="IMoverController.UpdateMovement"/>: it advances on every tick this peer simulates the mover, replayed ticks included.</remarks>
-        public float SimulationTime => Component is null ? 0f : Component.SimulatedTickCount.Value / (float)NetworkSystem.CoreManager.NetworkLoopManager.TickRate;
+        public float SimulatedSeconds => Component is null ? 0f : Component.SimulatedTickCount.Value / (float)NetworkSystem.CoreManager.NetworkLoopManager.TickRate;
         /// <summary>
         /// The scene's simulation, which steps the mover and resolves it for the motors standing on it.
         /// </summary>
@@ -57,7 +57,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
         /// <inheritdoc/>
         protected override void Awake()
         {
-            PhysicsMover = GetComponent<PhysicsMover>();
+            Mover = GetComponent<PhysicsMover>();
             _networkKinematicCharacterSystem = FindAnyObjectByType<NetworkKinematicCharacterSystem>();
 
             if (_networkKinematicCharacterSystem == null)
@@ -88,20 +88,20 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
         }
 
         /// <inheritdoc/>
-        /// <remarks>Advances the clock to the tick being simulated, then enrolls the mover, which the scene's simulation steps once every system's early fixed update has run.</remarks>
+        /// <remarks>Advances the clock to the tick being simulated, then adds the mover to the tick, which the scene's simulation steps once every system's early fixed update has run.</remarks>
         protected override void OnSimulatedEarlyFixedUpdate(StepDelta stepDelta)
         {
             Component.SimulatedTickCount.Value++;
 
             if (_networkKinematicCharacterSystem != null)
-                _networkKinematicCharacterSystem.Enroll(PhysicsMover);
+                _networkKinematicCharacterSystem.AddToTick(Mover);
         }
 
         /// <inheritdoc/>
         protected override void Capture()
         {
             ValidatedPhysicsMoverComponent validatedPhysicsMoverComponent = Component;
-            PhysicsMoverState physicsMoverState = PhysicsMover.GetState();
+            PhysicsMoverState physicsMoverState = Mover.GetState();
 
             validatedPhysicsMoverComponent.Position.Value = physicsMoverState.Position;
             validatedPhysicsMoverComponent.Rotation.Value = physicsMoverState.Rotation;
@@ -121,7 +121,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
                 AngularVelocity = validatedPhysicsMoverComponent.AngularVelocity.Value
             };
 
-            PhysicsMover.ApplyState(physicsMoverState);
+            Mover.ApplyState(physicsMoverState);
         }
     }
 }

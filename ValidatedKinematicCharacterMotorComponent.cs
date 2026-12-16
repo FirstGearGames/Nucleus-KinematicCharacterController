@@ -46,7 +46,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
         /// True when the motor must skip ground probing on its next update, as it does just after a jump.
         /// </summary>
         /// <remarks>
-        /// Separate from <see cref="UngroundTimeRemaining"/>: the motor skips probing while either holds, and this one clears after a single
+        /// Separate from <see cref="UngroundRemainingSeconds"/>: the motor skips probing while either holds, and this one clears after a single
         /// update, so a <c>ForceUnground</c> given no time still skips one update.
         /// </remarks>
         public readonly NetworkMember<bool> IsUngroundForced = new(role: PredictionRole.Validate);
@@ -56,7 +56,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
         /// <remarks>
         /// Separate from <see cref="IsUngroundForced"/>, which lasts one update: this keeps probing off for a span of seconds.
         /// </remarks>
-        public readonly NetworkMember<float> UngroundTimeRemaining = new(role: PredictionRole.Validate, accuracy: TimeAccuracy);
+        public readonly NetworkMember<float> UngroundRemainingSeconds = new(role: PredictionRole.Validate, accuracy: TimeAccuracy);
         /// <summary>
         /// True when the last movement iteration of the motor's update found any ground.
         /// </summary>
@@ -65,7 +65,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
         /// the motor's movement sweep hit stable ground, and it lengthens the next update's probe so a character walking down a step stays
         /// grounded.
         /// </remarks>
-        public readonly NetworkMember<bool> IsGroundFoundInLastMovementIteration = new(role: PredictionRole.Validate);
+        public readonly NetworkMember<bool> IsStableGroundFoundInLastMovementIteration = new(role: PredictionRole.Validate);
         /// <summary>
         /// True when the motor's last grounding found any ground, stable or not.
         /// </summary>

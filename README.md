@@ -37,12 +37,12 @@ The scene is built from primitives: a ramp up to a raised block, a slope too ste
 
 KCC normally steps every motor and mover itself in `FixedUpdate` and smooths them in `LateUpdate`. A scene's `NetworkKinematicCharacterSystem` turns both off and steps KCC on the Nucleus tick instead:
 
-1. On each tick's early fixed update, every system this peer simulates enrolls its motor or mover. The server simulates every character; a client simulates the character it controls and every mover.
-2. Once every early fixed update has run, one `KinematicCharacterSystem.Simulate` steps the enrolled set in KCC's own order: mover velocities, every motor's first phase, mover moves, every motor's second phase. That order is what carries a character on a platform by the platform's move of the same tick.
+1. On each tick's early fixed update, every system this peer simulates adds its motor or mover to the tick. The server simulates every character; a client simulates the character it controls and every mover.
+2. Once every early fixed update has run, one `KinematicCharacterSystem.Simulate` steps the tick's motors and movers in KCC's own order: mover velocities, every motor's first phase, mover moves, every motor's second phase. That order is what carries a character on a platform by the platform's move of the same tick.
 3. On the late fixed update, `ValidatedKinematicCharacterMotor` records the motor's whole state, KCC's `KinematicCharacterMotorState` plus the capsule size, as members the server checks.
 4. On a mismatch Nucleus restores the client to the server's state for that tick and replays every tick since. Replayed ticks step KCC from the same place, so a replay is the same simulation.
 
-Movers are predicted ahead of the server by every client. `ValidatedPhysicsMover` keeps a tick clock, `SimulationTime`, that the mover's controller reads instead of `Time.time`; a client runs it on its own ticks, and each time the server's mover state arrives the client checks it against its prediction for the same tick and re-anchors on a difference. A mover whose path is fixed, such as `NetworkPathMover`, works its pose out from that clock alone, so it lands where the server will have it when the client's input arrives.
+Movers are predicted ahead of the server by every client. `ValidatedPhysicsMover` keeps a tick clock, `SimulatedSeconds`, that the mover's controller reads instead of `Time.time`; a client runs it on its own ticks, and each time the server's mover state arrives the client checks it against its prediction for the same tick and re-anchors on a difference. A mover whose path is fixed, such as `NetworkPathMover`, works its pose out from that clock alone, so it lands where the server will have it when the client's input arrives.
 
 Characters and movers are drawn through Nucleus's `GraphicalSmoother`, which slides the drawn pose across each tick, so the 30 tick per second simulation looks smooth and a correction never snaps. The colliders and KCC's math always stay at the true pose.
 
@@ -54,7 +54,7 @@ Characters and movers are drawn through Nucleus's `GraphicalSmoother`, which sli
    - input as `PredictionRole.Predict` members, written on the controlling player's live tick, with presses declared `isCarriedForward: false`;
    - your controller's own state as `PredictionRole.Validate` members, recorded on `OnLateFixedUpdate` and put back in `OnReplayStarting`;
    - the input handed to the controller on `OnEarlyFixedUpdate` of every simulated tick, replayed ones included.
-4. On every moving platform add `NetworkSystemObject`, `ValidatedPhysicsMover`, a `GraphicalSmoother` with Child Graphic off, and an `IMoverController` that reads `ValidatedPhysicsMover.SimulationTime` or the mover's own state, never `Time.time`. `NetworkPathMover` does this for a fixed path.
+4. On every moving platform add `NetworkSystemObject`, `ValidatedPhysicsMover`, a `GraphicalSmoother` with Child Graphic off, and an `IMoverController` that reads `ValidatedPhysicsMover.SimulatedSeconds` or the mover's own state, never `Time.time`. `NetworkPathMover` does this for a fixed path.
 5. Decide anything that changes how a character moves, such as a teleport, inside the tick from the motor's own pose. Trigger callbacks cannot be repeated by a replay; `NetworkTeleporter` and `NetworkDemoCharacter` show the pattern.
 
 ## Folders

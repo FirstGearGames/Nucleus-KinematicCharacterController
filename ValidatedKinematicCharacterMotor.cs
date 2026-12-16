@@ -18,7 +18,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
     /// <remarks>
     /// <para>
     /// The game moves the character by handing its controller input on <c>OnEarlyFixedUpdate</c>, exactly as it would hand KCC input
-    /// between fixed updates. This enrolls the motor with the scene's <see cref="NetworkKinematicCharacterSystem"/> on every tick this peer
+    /// between fixed updates. This adds the motor to the tick of the scene's <see cref="NetworkKinematicCharacterSystem"/> on every tick this peer
     /// simulates, which steps it in KCC's own phase order, and captures where it ended on the late fixed update. A peer that only observes
     /// the object applies the received state each tick instead, and while a replay holds the object, it stands at the held tick's state.
     /// </para>
@@ -63,11 +63,11 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
         }
 
         /// <inheritdoc/>
-        /// <remarks>Enrolls the motor in the tick, which the scene's simulation steps once every system's early fixed update has run.</remarks>
+        /// <remarks>Adds the motor to the tick, which the scene's simulation steps once every system's early fixed update has run.</remarks>
         protected override void OnSimulatedEarlyFixedUpdate(StepDelta stepDelta)
         {
             if (_networkKinematicCharacterSystem != null)
-                _networkKinematicCharacterSystem.Enroll(Motor);
+                _networkKinematicCharacterSystem.AddToTick(Motor);
         }
 
         /// <inheritdoc/>
@@ -84,8 +84,8 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
             validatedKinematicCharacterMotorComponent.BaseVelocity.Value = kinematicCharacterMotorState.BaseVelocity;
             validatedKinematicCharacterMotorComponent.AttachedRigidbodyVelocity.Value = kinematicCharacterMotorState.AttachedRigidbodyVelocity;
             validatedKinematicCharacterMotorComponent.IsUngroundForced.Value = kinematicCharacterMotorState.MustUnground;
-            validatedKinematicCharacterMotorComponent.UngroundTimeRemaining.Value = kinematicCharacterMotorState.MustUngroundTime;
-            validatedKinematicCharacterMotorComponent.IsGroundFoundInLastMovementIteration.Value = kinematicCharacterMotorState.LastMovementIterationFoundAnyGround;
+            validatedKinematicCharacterMotorComponent.UngroundRemainingSeconds.Value = kinematicCharacterMotorState.MustUngroundTime;
+            validatedKinematicCharacterMotorComponent.IsStableGroundFoundInLastMovementIteration.Value = kinematicCharacterMotorState.LastMovementIterationFoundAnyGround;
             validatedKinematicCharacterMotorComponent.IsAnyGroundFound.Value = characterTransientGroundingReport.FoundAnyGround;
             validatedKinematicCharacterMotorComponent.IsStableOnGround.Value = characterTransientGroundingReport.IsStableOnGround;
             validatedKinematicCharacterMotorComponent.IsSnappingPrevented.Value = characterTransientGroundingReport.SnappingPrevented;
@@ -131,8 +131,8 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
                 BaseVelocity = validatedKinematicCharacterMotorComponent.BaseVelocity.Value,
                 AttachedRigidbodyVelocity = validatedKinematicCharacterMotorComponent.AttachedRigidbodyVelocity.Value,
                 MustUnground = validatedKinematicCharacterMotorComponent.IsUngroundForced.Value,
-                MustUngroundTime = validatedKinematicCharacterMotorComponent.UngroundTimeRemaining.Value,
-                LastMovementIterationFoundAnyGround = validatedKinematicCharacterMotorComponent.IsGroundFoundInLastMovementIteration.Value,
+                MustUngroundTime = validatedKinematicCharacterMotorComponent.UngroundRemainingSeconds.Value,
+                LastMovementIterationFoundAnyGround = validatedKinematicCharacterMotorComponent.IsStableGroundFoundInLastMovementIteration.Value,
                 GroundingStatus = new()
                 {
                     FoundAnyGround = validatedKinematicCharacterMotorComponent.IsAnyGroundFound.Value,

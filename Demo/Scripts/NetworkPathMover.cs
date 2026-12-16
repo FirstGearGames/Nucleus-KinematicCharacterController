@@ -6,7 +6,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo
 {
     /// <summary>
     /// Moves a platform along a fixed path and turns it at a fixed rate, working out its pose purely from the mover's
-    /// <see cref="ValidatedPhysicsMover.SimulationTime"/>, so a client predicting the mover ahead of the server puts it exactly where the
+    /// <see cref="ValidatedPhysicsMover.SimulatedSeconds"/>, so a client predicting the mover ahead of the server puts it exactly where the
     /// server will have it when the client's own input arrives there.
     /// </summary>
     /// <remarks>
@@ -73,10 +73,10 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo
         /// <inheritdoc/>
         public void UpdateMovement(out Vector3 goalPosition, out Quaternion goalRotation, float deltaTime)
         {
-            float simulationTime = _validatedPhysicsMover.SimulationTime;
+            float simulatedSeconds = _validatedPhysicsMover.SimulatedSeconds;
 
-            goalPosition = _originalPosition + EvaluatePath(_waypoints, _legLengths, _pathLength, simulationTime * _speed, _loopEnabled);
-            goalRotation = Quaternion.AngleAxis(_turnSpeed * simulationTime, Vector3.up) * _originalRotation;
+            goalPosition = _originalPosition + EvaluatePath(_waypoints, _legLengths, _pathLength, simulatedSeconds * _speed, _loopEnabled);
+            goalRotation = Quaternion.AngleAxis(_turnSpeed * simulatedSeconds, Vector3.up) * _originalRotation;
         }
 
         /// <summary>

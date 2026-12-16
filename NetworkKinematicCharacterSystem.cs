@@ -18,13 +18,13 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
     /// KCC steps every motor and mover together in phases: every mover's velocity, then every motor's first phase, then every mover's
     /// displacement, then every motor's second phase. That order is what carries a character standing on a platform by the platform's move
     /// of the same tick. Nucleus runs each system's simulation on its own, so the order is kept here instead: each
-    /// <see cref="ValidatedKinematicCharacterMotor"/> and <see cref="ValidatedPhysicsMover"/> enrolls on its system's early fixed update, and
-    /// one <see cref="KinematicCharacterSystem.Simulate"/> runs over the enrolled set after every early fixed update of the tick and before
-    /// any late one. On a live tick that is the <see cref="NetworkLoopSteps.LateFixedUpdate"/> loop callback, which runs before the
+    /// <see cref="ValidatedKinematicCharacterMotor"/> and <see cref="ValidatedPhysicsMover"/> adds itself to the tick on its system's early
+    /// fixed update, and one <see cref="KinematicCharacterSystem.Simulate"/> runs over the tick's motors and movers after every early fixed
+    /// update of the tick and before any late one. On a live tick that is the <see cref="NetworkLoopSteps.LateFixedUpdate"/> loop callback, which runs before the
     /// systems' late fixed updates; on a replayed tick it is <see cref="Managers.Systems.SystemManager.ReplayEarlyFixedUpdated"/>.
     /// </para>
     /// <para>
-    /// Only the systems the engine simulates on this peer enroll, so the server steps every character, a client steps the one it controls
+    /// Only the systems the engine simulates on this peer add themselves, so the server steps every character, a client steps the one it controls
     /// and the movers it predicts, and a replay steps exactly what it replays. KCC's own simulation and interpolation are turned off when
     /// this wakes; draw characters and movers through a <see cref="Unity.Components.GraphicalSmoother"/> instead.
     /// </para>
@@ -58,11 +58,11 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
         /// <summary>
         /// The motors whose systems ran their early fixed update this tick, stepped and cleared by <see cref="Simulate"/>.
         /// </summary>
-        private readonly List<KinematicCharacterMotor> _enrolledMotors = new();
+        private readonly List<KinematicCharacterMotor> _tickMotors = new();
         /// <summary>
         /// The movers whose systems ran their early fixed update this tick, stepped and cleared by <see cref="Simulate"/>.
         /// </summary>
-        private readonly List<PhysicsMover> _enrolledMovers = new();
+        private readonly List<PhysicsMover> _tickMovers = new();
         /// <summary>
         /// Every networked mover in the scene, keyed by its rigidbody, so a motor's attached rigidbody can travel as its system Id.
         /// </summary>
@@ -80,13 +80,13 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
         /// Adds a motor to the tick being simulated. Called from the early fixed update of a system this peer simulates.
         /// </summary>
         /// <param name="kinematicCharacterMotor">The motor to step this tick.</param>
-        public void Enroll(KinematicCharacterMotor kinematicCharacterMotor) => _enrolledMotors.Add(kinematicCharacterMotor);
+        public void AddToTick(KinematicCharacterMotor kinematicCharacterMotor) => _tickMotors.Add(kinematicCharacterMotor);
 
         /// <summary>
         /// Adds a mover to the tick being simulated. Called from the early fixed update of a system this peer simulates.
         /// </summary>
         /// <param name="physicsMover">The mover to step this tick.</param>
-        public void Enroll(PhysicsMover physicsMover) => _enrolledMovers.Add(physicsMover);
+        public void AddToTick(PhysicsMover physicsMover) => _tickMovers.Add(physicsMover);
 
         /// <summary>
         /// Records a networked mover so a motor standing on it can name it by system Id.
@@ -94,7 +94,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
         /// <param name="validatedPhysicsMover">The mover.</param>
         public void RegisterMover(ValidatedPhysicsMover validatedPhysicsMover)
         {
-            _validatedPhysicsMoversByRigidbody[validatedPhysicsMover.PhysicsMover.Rigidbody] = validatedPhysicsMover;
+            _validatedPhysicsMoversByRigidbody[validatedPhysicsMover.Mover.Rigidbody] = validatedPhysicsMover;
             _validatedPhysicsMovers.Add(validatedPhysicsMover);
         }
 
@@ -104,7 +104,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
         /// <param name="validatedPhysicsMover">The mover.</param>
         public void UnregisterMover(ValidatedPhysicsMover validatedPhysicsMover)
         {
-            _validatedPhysicsMoversByRigidbody.Remove(validatedPhysicsMover.PhysicsMover.Rigidbody);
+            _validatedPhysicsMoversByRigidbody.Remove(validatedPhysicsMover.Mover.Rigidbody);
             _validatedPhysicsMovers.Remove(validatedPhysicsMover);
         }
 
@@ -143,7 +143,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
                     if (validatedPhysicsMover.NetworkSystem is not { } networkSystem || networkSystem.Id != systemId)
                         continue;
 
-                    rigidbody = validatedPhysicsMover.PhysicsMover.Rigidbody;
+                    rigidbody = validatedPhysicsMover.Mover.Rigidbody;
 
                     return true;
                 }
@@ -208,10 +208,10 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
         }
 
         /// <summary>
-        /// Steps every enrolled motor and mover by one tick in KCC's own phase order, then clears the enrollment.
+        /// Steps every motor and mover added to the tick by one tick in KCC's own phase order, then clears them.
         /// </summary>
         /// <param name="stepDelta">The tick's timing.</param>
-        /// <returns>True when anything was enrolled and stepped.</returns>
+        /// <returns>True when anything was added and stepped.</returns>
         /// <remarks>
         /// Transforms are synced into physics first: a system's early fixed update may have moved one, such as a teleport, and the physics
         /// step that would sync it runs from a callback in no defined order with this one. Syncing keeps a live tick and its replay
@@ -219,18 +219,18 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
         /// </remarks>
         private bool Simulate(StepDelta stepDelta)
         {
-            if (_enrolledMotors.Count == 0 && _enrolledMovers.Count == 0)
+            if (_tickMotors.Count == 0 && _tickMovers.Count == 0)
                 return false;
 
             UnityEngine.Physics.SyncTransforms();
-            KinematicCharacterSystem.Simulate(1f / _coreManager.NetworkLoopManager.TickRate, _enrolledMotors, _enrolledMovers);
+            KinematicCharacterSystem.Simulate(1f / _coreManager.NetworkLoopManager.TickRate, _tickMotors, _tickMovers);
 
             LastSimulatedTick = stepDelta.Tick;
-            LastSimulatedMotorCount = _enrolledMotors.Count;
-            LastSimulatedMoverCount = _enrolledMovers.Count;
+            LastSimulatedMotorCount = _tickMotors.Count;
+            LastSimulatedMoverCount = _tickMovers.Count;
 
-            _enrolledMotors.Clear();
-            _enrolledMovers.Clear();
+            _tickMotors.Clear();
+            _tickMovers.Clear();
 
             return true;
         }

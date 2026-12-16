@@ -46,8 +46,8 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController.Editor
             using (new EditorGUI.DisabledScope(disabled: true))
             {
                 EditorGUILayout.TextField("Last Simulated Tick", networkKinematicCharacterSystem.LastSimulatedTick is NetworkLoopManager.UnsetTick ? "None yet" : networkKinematicCharacterSystem.LastSimulatedTick.ToString());
-                EditorGUILayout.IntField("Motors Stepped", networkKinematicCharacterSystem.LastSimulatedMotorCount);
-                EditorGUILayout.IntField("Movers Stepped", networkKinematicCharacterSystem.LastSimulatedMoverCount);
+                EditorGUILayout.IntField("Last Simulated Motors", networkKinematicCharacterSystem.LastSimulatedMotorCount);
+                EditorGUILayout.IntField("Last Simulated Movers", networkKinematicCharacterSystem.LastSimulatedMoverCount);
                 EditorGUILayout.LongField("Replayed Ticks", networkKinematicCharacterSystem.ReplayedTickCount);
             }
         }

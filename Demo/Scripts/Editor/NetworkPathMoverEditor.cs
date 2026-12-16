@@ -60,7 +60,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController.Demo.Editor
 
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Live", EditorStyles.boldLabel);
-            EditorGUILayout.LabelField("Simulation Time", $"{((NetworkPathMover)target).GetComponent<ValidatedPhysicsMover>().SimulationTime:F2} s");
+            EditorGUILayout.LabelField("Simulated Seconds", $"{((NetworkPathMover)target).GetComponent<ValidatedPhysicsMover>().SimulatedSeconds:F2} s");
         }
 
         /// <summary>
