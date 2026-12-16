@@ -56,11 +56,11 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
         /// </summary>
         private CoreManager _coreManager;
         /// <summary>
-        /// The motors whose systems ran their early fixed update this tick, stepped and cleared by <see cref="Simulate"/>.
+        /// The motors whose systems ran their early fixed update this tick, stepped and cleared by <see cref="TrySimulate"/>.
         /// </summary>
         private readonly List<KinematicCharacterMotor> _tickMotors = new();
         /// <summary>
-        /// The movers whose systems ran their early fixed update this tick, stepped and cleared by <see cref="Simulate"/>.
+        /// The movers whose systems ran their early fixed update this tick, stepped and cleared by <see cref="TrySimulate"/>.
         /// </summary>
         private readonly List<PhysicsMover> _tickMovers = new();
         /// <summary>
@@ -159,7 +159,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
 
         /// <inheritdoc/>
         /// <remarks>Steps the live tick: the loop's late fixed update callbacks run after every system's early fixed update and before any late one.</remarks>
-        void INetworkLoopStepCallback.OnNetworkLoopStep(NetworkLoopSteps networkLoopStep, StepDelta stepDelta) => Simulate(stepDelta);
+        void INetworkLoopStepCallback.OnNetworkLoopStep(NetworkLoopSteps networkLoopStep, StepDelta stepDelta) => TrySimulate(stepDelta);
 
         /// <summary>
         /// Turns KCC's own simulation and interpolation off and joins the loop and its replays.
@@ -203,7 +203,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
         /// <param name="stepDelta">The replayed tick's timing.</param>
         private void OnReplayEarlyFixedUpdated(StepDelta stepDelta)
         {
-            if (Simulate(stepDelta))
+            if (TrySimulate(stepDelta))
                 ReplayedTickCount++;
         }
 
@@ -217,7 +217,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
         /// step that would sync it runs from a callback in no defined order with this one. Syncing keeps a live tick and its replay
         /// querying the same world.
         /// </remarks>
-        private bool Simulate(StepDelta stepDelta)
+        private bool TrySimulate(StepDelta stepDelta)
         {
             if (_tickMotors.Count == 0 && _tickMovers.Count == 0)
                 return false;
