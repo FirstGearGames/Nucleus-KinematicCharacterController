@@ -182,7 +182,7 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
             KinematicCharacterSystem.Settings.Interpolate = false;
 
             _coreManager.NetworkLoopManager.RegisterNetworkLoopStepCallbacks(this);
-            _coreManager.SystemManager.ReplayEarlyFixedUpdated += SystemManager_OnReplayEarlyFixedUpdated;
+            _coreManager.SystemManager.ReplayEarlyFixedUpdated += OnReplayEarlyFixedUpdated;
         }
 
         /// <summary>
@@ -194,14 +194,14 @@ namespace Nucleus.Integrations.Unity.KinematicCharacterController
                 return;
 
             _coreManager.NetworkLoopManager.UnregisterNetworkLoopStepCallbacks(this);
-            _coreManager.SystemManager.ReplayEarlyFixedUpdated -= SystemManager_OnReplayEarlyFixedUpdated;
+            _coreManager.SystemManager.ReplayEarlyFixedUpdated -= OnReplayEarlyFixedUpdated;
         }
 
         /// <summary>
         /// Steps a replayed tick, between the replayed systems' early and late fixed updates.
         /// </summary>
         /// <param name="stepDelta">The replayed tick's timing.</param>
-        private void SystemManager_OnReplayEarlyFixedUpdated(StepDelta stepDelta)
+        private void OnReplayEarlyFixedUpdated(StepDelta stepDelta)
         {
             if (Simulate(stepDelta))
                 ReplayedTickCount++;
